@@ -46,7 +46,7 @@ export function mentionsMapping(text: string, options: GuardOptions): boolean {
 }
 
 /** Split text into shell words: quotes and backslash escapes are removed and join what they touch. */
-export function shellWords(text: string): string[] {
+function shellWords(text: string): string[] {
 	const words: string[] = [];
 	let word = "";
 	let inWord = false;
@@ -89,7 +89,7 @@ const MAX_EXPANSIONS = 1024;
  * A sequence such as `{1..9}` becomes `*`, which then matches as a glob. Braces without a
  * top-level comma or `..` stay literal. Quoted braces are expanded too, which only errs on the safe side.
  */
-export function expandBraces(word: string): string[] {
+function expandBraces(word: string): string[] {
 	const out: string[] = [];
 	const queue = [word];
 	while (queue.length > 0 && out.length + queue.length <= MAX_EXPANSIONS) {
