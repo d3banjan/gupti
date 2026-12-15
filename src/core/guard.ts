@@ -9,6 +9,7 @@ export interface GuardOptions {
 	cwd: string;
 }
 
+// DEAD(#2): shell-word constants OPERATORS, INNER and GLOB, this block; remove when #2 closes.
 /** Shell operators that end a word outside quotes. */
 const OPERATORS = new Set(["<", ">", "|", ";", "&", "(", ")"]);
 /** Inside a word, these separate a flag or variable from a path (`--file=…`, `PATH=a:b`, `a,b`). */
@@ -45,6 +46,7 @@ export function mentionsMapping(text: string, options: GuardOptions): boolean {
 	return false;
 }
 
+// DEAD(#2): shellWords; remove when #2 closes.
 /** Split text into shell words: quotes and backslash escapes are removed and join what they touch. */
 function shellWords(text: string): string[] {
 	const words: string[] = [];
@@ -82,6 +84,7 @@ function shellWords(text: string): string[] {
 	return words;
 }
 
+// DEAD(#2): MAX_EXPANSIONS, expandBraces and findGroup (expandHome stays); remove when #2 closes.
 const MAX_EXPANSIONS = 1024;
 
 /**
@@ -135,6 +138,7 @@ function expandHome(word: string, home: string): string {
 	return expanded === "~" || expanded.startsWith("~/") ? home + expanded.slice(1) : expanded;
 }
 
+// DEAD(#2): isValidClass and globToRegExp, the glob code to the end of the file; remove when #2 closes.
 /** A shell glob as an anchored regular expression: `*` and `?` stay within one path segment. */
 /** True if `[body]` compiles as a character class; `[z-a]` doesn't. */
 function isValidClass(body: string): boolean {
