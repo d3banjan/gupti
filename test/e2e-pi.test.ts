@@ -23,8 +23,9 @@ import {
 	SessionManager,
 	SettingsManager,
 } from "@earendil-works/pi-coding-agent";
-import { createGupti, Mapping, REDACTION_FAILED, Redactor, StubClassifier } from "../src/index.ts";
+import { createGupti, Mapping, REDACTION_FAILED, Redactor } from "../src/index.ts";
 import { fakeEmail, fakeGithubToken, fakePassphrase } from "./fixtures/secrets.ts";
+import { StubClassifier } from "./fixtures/stub-classifier.ts";
 
 interface Harness {
 	session: AgentSession;

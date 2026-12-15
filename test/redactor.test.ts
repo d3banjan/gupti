@@ -2,8 +2,9 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { findPatternValues, Mapping, NAME_PATTERN, Redactor, StubClassifier, WITHHELD } from "../src/index.ts";
+import { findPatternValues, Mapping, NAME_PATTERN, Redactor, WITHHELD } from "../src/index.ts";
 import { fakeEmail, fakeGithubToken, fakePassphrase } from "./fixtures/secrets.ts";
+import { StubClassifier } from "./fixtures/stub-classifier.ts";
 
 describe("patterns", () => {
 	test("a pattern that matches the empty string adds nothing", () => {
