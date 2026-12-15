@@ -1,0 +1,21 @@
+{
+  "name": "gupti",
+  "version": "0.1.0",
+  "description": "Redact secrets before they reach your coding agent's model",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "pi": {
+    "extensions": ["src/pi/extension.ts"]
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.8.0",
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@types/bun": "latest",
+    "typescript": "^5.9.0"
+  }
+}
