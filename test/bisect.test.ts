@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { findSensitive, StubClassifier } from "../src/index.ts";
+import { findSensitive } from "../src/index.ts";
 import { fakePassphrase } from "./fixtures/secrets.ts";
+import { StubClassifier } from "./fixtures/stub-classifier.ts";
 
 describe("bisect", () => {
 	test("finds a value deep in a long text with few calls", async () => {
